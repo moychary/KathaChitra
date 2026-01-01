@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="KathaChitra - AI-powered cultural storytelling platform">
+    <title>KathaChitra | Cultural Storytelling</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="bg-pattern"></div>
+    <div class="bg-gradient"></div>
+
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">&#x1F4D6;</span>
+            <h1>KathaChitra</h1>
+        </div>
+        <p class="tagline">Transform imagination into culturally grounded stories</p>
+    </header>
+
+    <main class="container">
+        <!-- Configuration Section -->
+        <section id="config-section" class="glass-card config-card">
+            <h2 class="section-title">
+                <span class="title-icon">&#x2699;</span>
+                Story Configuration
+            </h2>
+
+            <form id="story-form" class="config-form">
+                <!-- Culture Selection -->
+                <div class="form-group">
+                    <label for="culture-select">
+                        <span class="label-icon">&#x1F30D;</span>
+                        Cultural Origin
+                    </label>
+                    <select id="culture-select" required>
+                        <option value="">Select a culture</option>
+                        <option value="Bengali">Bengali</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Tamil">Tamil</option>
+                        <option value="Japanese">Japanese</option>
+                        <option value="Chinese">Chinese</option>
+                        <option value="Korean">Korean</option>
+                        <option value="African">African</option>
+                        <option value="Norse">Norse</option>
+                        <option value="Greek">Greek</option>
+                        <option value="Egyptian">Egyptian</option>
+                        <option value="Celtic">Celtic</option>
+                        <option value="Native American">Native American</option>
+                        <option value="Mayan">Mayan</option>
+                        <option value="Persian">Persian</option>
+                        <option value="Arabic">Arabic</option>
+                        <option value="Russian">Russian</option>
+                        <option value="Irish">Irish</option>
+                        <option value="Scottish">Scottish</option>
+                        <option value="Vietnamese">Vietnamese</option>
+                        <option value="Thai">Thai</option>
+                    </select>
+                </div>
+
+                <!-- Language Selection -->
+                <div class="form-group">
+                    <label for="language-select">
+                        <span class="label-icon">&#x1F4AC;</span>
+                        Output Language
+                    </label>
+                    <select id="language-select" required>
+                        <option value="">Select a language</option>
+                        <!-- Indian Languages -->
+                        <option value="English">English</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Bengali">Bengali</option>
+                        <option value="Tamil">Tamil</option>
+                        <option value="Telugu">Telugu</option>
+                        <option value="Kannada">Kannada</option>
+                        <option value="Punjabi">Punjabi</option>
+                        <!-- European Languages -->
+                        <option value="Spanish">Spanish</option>
+                        <option value="French">French</option>
+                        <option value="German">German</option>
+                        <option value="Italian">Italian</option>
+                        <option value="Portuguese">Portuguese</option>
+                        <option value="Dutch">Dutch</option>
+                        <option value="Russian">Russian</option>
+                    </select>
+                </div>
+
+                <!-- Theme Selection -->
+                <div class="form-group">
+                    <label for="theme-select">
+                        <span class="label-icon">&#x2728;</span>
+                        Story Genre
+                    </label>
+                    <select id="theme-select" required>
+                        <option value="">Select a genre</option>
+                        <option value="myth">Mythology</option>
+                        <option value="folklore">Folklore</option>
+                        <option value="legend">Legend</option>
+                        <option value="moral tale">Moral Tale</option>
+                        <option value="creation story">Creation Story</option>
+                        <option value="hero journey">Hero's Journey</option>
+                        <option value="love story">Romance</option>
+                        <option value="wisdom tale">Wisdom Tale</option>
+                        <option value="trickster tale">Trickster Tale</option>
+                        <option value="nature spirit">Nature Spirit</option>
+                    </select>
+                </div>
+
+                <!-- Output Type Selection - Horizontal -->
+                <div class="form-group full-width">
+                    <label>
+                        <span class="label-icon">&#x1F4E4;</span>
+                        Output Format
+                        <span class="required-hint">(select at least one)</span>
+                    </label>
+                    <div class="output-options-horizontal">
+                        <div class="checkbox-option-h">
+                            <input type="checkbox" id="output-textual" checked>
+                            <label for="output-textual" class="checkbox-label-h">
+                                <span class="checkbox-custom-h"></span>
+                                <span class="checkbox-text-h">
+                                    <span class="checkbox-title-h">Written Story</span>
+                                    <span class="checkbox-desc-h">Illustrated narrative</span>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="checkbox-option-h">
+                            <input type="checkbox" id="output-video">
+                            <label for="output-video" class="checkbox-label-h">
+                                <span class="checkbox-custom-h"></span>
+                                <span class="checkbox-text-h">
+                                    <span class="checkbox-title-h">Narrated Video</span>
+                                    <span class="checkbox-desc-h">With audio narration</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                    <p id="checkbox-error" class="checkbox-error" hidden>Please select at least one output format</p>
+                </div>
+
+                <!-- Video Options (only shown when video is selected) -->
+                <div id="video-options" class="form-group full-width" hidden>
+                    <label>
+                        <span class="label-icon">&#x1F3AC;</span>
+                        Video Options
+                    </label>
+                    <div class="video-options-container">
+                        <!-- Voice Selection -->
+                        <div class="voice-select-container">
+                            <span class="option-label">Narrator Voice</span>
+                            <select id="voice-select" class="voice-select">
+                                <option value="friendly">Friendly</option>
+                                <option value="professional">Professional</option>
+                                <option value="storyteller" selected>Storyteller</option>
+                                <option value="gentle">Gentle</option>
+                                <option value="energetic">Energetic</option>
+                            </select>
+                        </div>
+                        <!-- Captions Toggle -->
+                        <div class="toggle-switch-container">
+                            <span class="toggle-label">Captions</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="enable-captions">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="toggle-status" id="caption-status">Off</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generate Button -->
+                <button type="submit" id="generate-btn" class="generate-button">
+                    <span class="btn-text">Create Story</span>
+                    <span class="btn-loading" hidden>
+                        <span class="spinner"></span>
+                        <span>Generating...</span>
+                    </span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Loading Section -->
+        <section id="loading-section" class="glass-card loading-card" hidden>
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <h3 id="loading-title">Crafting Your Story</h3>
+                <p id="loading-message">Weaving cultural narratives with AI...</p>
+                <div class="loading-steps">
+                    <div id="step-story" class="step active">
+                        <span class="step-icon">&#x270F;</span>
+                        <span>Writing</span>
+                    </div>
+                    <div id="step-image" class="step">
+                        <span class="step-icon">&#x1F3A8;</span>
+                        <span>Illustrating</span>
+                    </div>
+                    <div id="step-audio" class="step" hidden>
+                        <span class="step-icon">&#x1F3A4;</span>
+                        <span>Narrating</span>
+                    </div>
+                    <div id="step-video" class="step" hidden>
+                        <span class="step-icon">&#x1F3AC;</span>
+                        <span>Composing</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="glass-card results-card" hidden>
+            <div class="results-header">
+                <h2 id="story-title" class="story-title">Story Title</h2>
+                <div class="story-meta">
+                    <span id="culture-badge" class="meta-badge culture-badge"><strong>Culture:</strong> <span
+                            id="culture-value"></span></span>
+                    <span id="language-badge" class="meta-badge language-badge"><strong>Language:</strong> <span
+                            id="language-value"></span></span>
+                </div>
+            </div>
+
+            <!-- Story Image Container -->
+            <div id="story-image-container" class="story-image-container" hidden>
+                <h3 class="section-subtitle">Story Illustration</h3>
+                <div class="story-image-wrapper">
+                    <img id="story-image" class="story-image" alt="Story illustration">
+                </div>
+            </div>
+
+            <!-- Story Content -->
+            <div id="story-content" class="story-content">
+                <p id="story-text" class="story-text"></p>
+                <div id="story-moral" class="story-moral" hidden>
+                    <span class="moral-icon">&#x1F4A1;</span>
+                    <p class="moral-text"></p>
+                </div>
+            </div>
+
+            <!-- Video Container -->
+            <div id="video-container" class="video-container" hidden>
+                <div class="video-header">
+                    <h3 class="section-subtitle">Story Video</h3>
+                    <button id="toggle-captions-btn" class="caption-toggle-btn" title="Toggle Captions">
+                        <span class="caption-icon">CC</span>
+                        <span id="caption-status-text">On</span>
+                    </button>
+                </div>
+                <video id="story-video" class="story-video" controls></video>
+                <a id="download-video" class="download-button" download="story_video.mp4">
+                    <span>&#x2B07;</span>
+                    Download Video
+                </a>
+            </div>
+
+            <!-- Actions -->
+            <div class="results-actions">
+                <button id="new-story-btn" class="action-button primary">
+                    <span>&#x2795;</span>
+                    New Story
+                </button>
+            </div>
+        </section>
+
+        <!-- Error Section -->
+        <section id="error-section" class="glass-card error-card" hidden>
+            <div class="error-content">
+                <span class="error-icon">&#x26A0;</span>
+                <h3>Something went wrong</h3>
+                <p id="error-message">An error occurred. Please try again.</p>
+                <button id="retry-btn" class="action-button primary">
+                    <span>&#x1F504;</span>
+                    Try Again
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-text">
+                <span>&#x1F30D;</span>
+                Celebrating cultural diversity through AI-powered storytelling
+            </p>
+            <p class="footer-privacy">
+                <span>&#x1F512;</span>
+                Privacy-first: No data stored
+            </p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

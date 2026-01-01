@@ -1,0 +1,29 @@
+# KathaChitra Backend Dependencies
+
+# Web Framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+
+# AI Services
+groq==0.4.2
+requests==2.31.0
+
+# Text-to-Speech
+gTTS==2.5.0
+edge-tts==6.1.9
+
+# Video Generation
+moviepy==1.0.3
+Pillow==10.2.0
+
+# Configuration
+python-dotenv==1.0.0
+pydantic==2.5.3
+
+# Async Support
+aiofiles==23.2.1
+aiohttp==3.9.1
+
+# Utilities
+numpy==1.26.3
